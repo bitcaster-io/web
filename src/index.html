@@ -132,12 +132,12 @@
             font-weight: 600;
             line-height: 52px;
             color: #EA5053;
-            width: 75.839%;
             max-width: 75.839%;
             flex-shrink: 0;
         }
         .section-how-it-works .step .step-arrow {
             flex-shrink: 0;
+            padding: 0 20px;
         }
         .section-how-it-works .step .step-arrow img {
             height: 90px;
@@ -262,6 +262,12 @@
         .section-contacts .contacts-inner {
             max-width: 1200px;
             margin: 0 auto;
+            display: flex;
+            align-items: flex-start;
+            gap: 30px 50px;
+        }
+        .section-contacts .contacts-main {
+            flex: 1;
         }
         .section-contacts h2 {
             color: #fff;
@@ -283,6 +289,86 @@
         }
         .section-contacts .contacts-content img {
             width: 25%;
+            align-self: flex-start;
+        }
+        .section-contacts .partners-carousel {
+            position: relative;
+            width: 200px;
+            height: 70px;
+            margin-top: 16px;
+        }
+        .section-contacts .partners-carousel a {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            box-sizing: border-box;
+            background-color: #fff;
+            border-radius: 6px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease, box-shadow 0.15s ease;
+        }
+        .section-contacts .partners-carousel a.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .section-contacts .partners-carousel a:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .section-contacts .partners-carousel a img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        .section-contacts .partners-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            width: 200px;
+            margin-top: 10px;
+        }
+        .section-contacts .partners-dots button {
+            width: 8px;
+            height: 8px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .section-contacts .partners-dots button:hover,
+        .section-contacts .partners-dots button[aria-current="true"] {
+            background-color: #fff;
+        }
+        .section-contacts .partners-dots button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .section-contacts .partners-dots button,
+            .section-contacts .partners-carousel a {
+                transition: none;
+            }
+        }
+        @media (max-width: 767px) {
+            .section-contacts .contacts-inner,
+            .section-contacts .contacts-content {
+                flex-direction: column;
+            }
+            .section-contacts .contacts-main {
+                width: 100%;
+            }
+            .section-contacts .contacts-content p {
+                width: auto;
+                max-width: 100%;
+            }
+            .section-contacts .contacts-content img {
+                width: 100%;
+                max-width: 300px;
+            }
         }
 
         footer {
@@ -356,7 +442,6 @@
             <div class="intro-logo">
                 <img width="206" height="191" src="images/marchio.png" alt="Bitcaster logo mark">
             </div>
-            <div class="menu-anchor" id="dispatchers"></div>
         </section>
 
         <section class="section-demo">
@@ -374,7 +459,7 @@
                 <div class="step">
                     <span class="step-number">2</span>
                     <div class="step-arrow"><img src="images/arrow.svg" alt=""></div>
-                    <p>It converts them in messages to be distributed to your users via a plethora of channels</p>
+                    <p>It converts them into messages to be distributed to your users via a plethora of channels</p>
                 </div>
                 <div class="step">
                     <span class="step-number">3</span>
@@ -396,7 +481,7 @@
                 <div><img src="images/check-mark-icon.svg" alt=""></div>
                 <div><img src="images/check-mark-icon.svg" alt=""></div>
                 <div><img src="images/check-mark-icon.svg" alt=""></div>
-                <p>Avoid to keep the contact details of the recipients up to date</p>
+                <p>No need to keep the contact details of the recipients up to date</p>
                 <p>Be relieved of responsibility for data retention and security</p>
                 <p>Simplify your applications by decoupling them from the various transport systems</p>
                 <p>Decrease operating costs and increase productivity</p>
@@ -411,7 +496,7 @@
                     <div class="role-content">
                         <h3>USER</h3>
                         <ul>
-                            <li>• Choose How to receive a message</li>
+                            <li>• Choose how to receive a message</li>
                             <li>• Suspend/resume message notifications</li>
                             <li>• Change notification addresses</li>
                             <li>• Subscribe/unsubscribe to events</li>
@@ -426,7 +511,7 @@
                             <li>• Central monitoring of outbound messages</li>
                             <li>• Suspend/Resume user notifications</li>
                             <li>• Suspend/Resume application notifications</li>
-                            <li>• Monitor informations access</li>
+                            <li>• Monitor information access</li>
                         </ul>
                     </div>
                 </div>
@@ -500,7 +585,7 @@
                 </div>
                 <div class="dispatcher">
                     <img src="images/image-10.jpeg" alt="">
-                    <h3>gmail</h3>
+                    <h3>zulip</h3>
                 </div>
                 <div class="dispatcher">
                     <img src="images/SMS.png" alt="">
@@ -515,16 +600,29 @@
 
         <section class="section-contacts">
             <div class="contacts-inner">
-                <div class="menu-anchor" id="contacts"></div>
-                <h2>Contacts</h2>
-                <div class="contacts-content">
-                    <p>
-                        OS4D Ltd<br>
-                        25 Beechwood Grove<br>
-                        HG2 8QP, Harrogate<br>
-                        North Yorkshire, UK
-                    </p>
-                    <img src="images/Info.png" alt="Contact information">
+                <div class="contacts-main">
+                    <div class="menu-anchor" id="contacts"></div>
+                    <h2>Contacts</h2>
+                    <div class="contacts-content">
+                        <p>
+                            OS4D Ltd<br>
+                            25 Beechwood Grove<br>
+                            HG2 8QP, Harrogate<br>
+                            North Yorkshire, UK
+                        </p>
+                        <img src="images/Info.png" alt="Contact information">
+                    </div>
+                </div>
+                <div class="partners">
+                    <h2>Partners</h2>
+                    <div class="partners-carousel">
+                        <a class="active" href="https://k-tech.it" target="_blank" rel="noopener">
+                            <img src="images/logo-k-tech.svg" alt="K-Tech">
+                        </a>
+                        <a href="https://www.singlewave.co.uk" target="_blank" rel="noopener">
+                            <img src="images/logo-singlewave.svg" alt="Singlewave">
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -545,5 +643,54 @@
         <p>&copy; 2021-2026 OS4D Ltd</p>
     </footer>
 
+    <script>
+        // Partners carousel: rotate logos every 5s, pause while hovered/focused.
+        // Dots are built from the slides, so adding a partner only needs a new <a>.
+        (function () {
+            var carousel = document.querySelector('.partners-carousel');
+            if (!carousel) return;
+            var slides = carousel.querySelectorAll('a');
+            if (slides.length < 2) return;
+            var current = 0;
+            var timer = null;
+            var dotsBox = document.createElement('div');
+            dotsBox.className = 'partners-dots';
+            var dots = Array.prototype.map.call(slides, function (slide, i) {
+                var dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', 'Show ' + slide.querySelector('img').alt);
+                dot.addEventListener('click', function () {
+                    stop();
+                    show(i);
+                    start();
+                });
+                dotsBox.appendChild(dot);
+                return dot;
+            });
+            carousel.after(dotsBox);
+            function show(i) {
+                slides[current].classList.remove('active');
+                dots[current].removeAttribute('aria-current');
+                current = i;
+                slides[current].classList.add('active');
+                dots[current].setAttribute('aria-current', 'true');
+            }
+            function start() {
+                if (!timer) timer = setInterval(function () {
+                    show((current + 1) % slides.length);
+                }, 5000);
+            }
+            function stop() {
+                clearInterval(timer);
+                timer = null;
+            }
+            carousel.addEventListener('mouseenter', stop);
+            carousel.addEventListener('mouseleave', start);
+            carousel.addEventListener('focusin', stop);
+            carousel.addEventListener('focusout', start);
+            show(0);
+            start();
+        })();
+    </script>
 </body>
 </html>
